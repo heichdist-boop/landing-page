@@ -225,7 +225,7 @@ async function mulaiAdmin() {
     if (!layanan) {
       tampilkanLogin();
       for (const kontrol of login.elements) kontrol.disabled = true;
-      pesan(statusLogin, "Hubungkan proyek Supabase di config.js untuk mengaktifkan login.", true);
+      pesan(statusLogin, "Login admin belum aktif. Hubungkan Supabase ke Vercel lalu deploy ulang.", true);
       return;
     }
     const { data, error } = await layanan.auth.getSession();

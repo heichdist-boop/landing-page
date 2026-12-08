@@ -4,8 +4,8 @@ Buka [landing page](site/index.html) untuk melihat katalog lokal. Klik logo keci
 
 ## Upload ke GitHub dan Vercel
 
-1. Buat repo GitHub baru, misalnya `katalog-kang-ocit`. Upload **isi** folder `KATALOG-APK-KANG-OCIT` agar `site/`, `supabase/`, `README.md`, `.gitignore`, dan `vercel.json` ada langsung di root repo.
-2. Impor repo itu ke Vercel. Biarkan **Root Directory** di root repo. [vercel.json](vercel.json) mengatur Vercel untuk menayangkan isi `site/` sebagai situs statis tanpa build.
+1. Upload **isi** folder repo ini ke GitHub. Taruh `site/`, `scripts/`, `supabase/`, `README.md`, `.gitignore`, dan `vercel.json` langsung di root repo.
+2. Impor repo itu ke Vercel. Biarkan **Root Directory** di root repo. [vercel.json](vercel.json) menjalankan `node scripts/build.mjs` untuk menghasilkan situs statis di `dist/`.
 3. Buka URL Vercel untuk melihat katalog. Sambungkan Supabase untuk mengaktifkan dashboard admin.
 
 [Upload file ke GitHub](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) · [Konfigurasi Vercel](https://vercel.com/docs/project-configuration/vercel-json)
@@ -21,10 +21,10 @@ Buka [landing page](site/index.html) untuk melihat katalog lokal. Klik logo keci
    on conflict do nothing;
    ```
 
-3. Isi [config.js](site/config.js) dengan **Project URL** dan **Publishable key** (`sb_publishable_…`). Supabase menyediakan keduanya di **Connect**. Kata sandi, secret key, dan service-role key tetap di luar repo.
-4. Commit perubahan `config.js` ke GitHub. Setelah Vercel selesai deploy, masuk ke dashboard dan edit **Tema Sasuke** untuk mengisi URL unduhannya.
+3. Hubungkan proyek Supabase dengan proyek Vercel. Di **Settings → Environment Variables** Vercel, pastikan `SUPABASE_URL` dan `SUPABASE_PUBLISHABLE_KEY` berlaku untuk **Production**. Build juga mengenali nama dengan awalan `NEXT_PUBLIC_` dan legacy `SUPABASE_ANON_KEY`.
+4. Deploy ulang setelah environment variables tersimpan. Build mengisi `dist/config.js` otomatis dengan Project URL dan key publik. [site/config.js](site/config.js) boleh tetap kosong. Setelah deploy, masuk ke dashboard dan edit **Tema Sasuke** untuk mengisi URL unduhannya.
 
-[API keys Supabase](https://supabase.com/docs/guides/getting-started/api-keys)
+[Integrasi Supabase di Vercel](https://supabase.com/docs/guides/integrations/vercel-marketplace) · [Environment variables Vercel](https://vercel.com/docs/environment-variables)
 
 ## Tambah atau edit tema
 
