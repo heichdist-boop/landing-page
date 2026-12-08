@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin katalog — Kang Ocit</title>
+  <link rel="icon" href="./assets/logo-kang-ocit.webp" type="image/webp">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./backend.js"></script>
+  <script defer src="./admin.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo-kang-ocit.webp" width="48" height="48" alt="">
+        <span>Kang Ocit</span>
+      </a>
+      <a class="nav-link" href="./index.html#koleksi">Lihat katalog</a>
+    </div>
+  </header>
+  <main class="shell admin-main">
+    <p class="notice" id="status-admin" role="status">Memeriksa akses…</p>
+    <section class="admin-card login-card" id="panel-login" aria-labelledby="judul-login" hidden>
+      <h1 class="admin-title" id="judul-login">Masuk admin</h1>
+      <form class="form-stack" id="form-login">
+        <label class="field"><span>Email</span><input type="email" name="email" autocomplete="username" required></label>
+        <label class="field"><span>Kata sandi</span><input type="password" name="password" autocomplete="current-password" required></label>
+        <p class="notice" id="status-login" role="status" hidden></p>
+        <button class="button primary" type="submit">Masuk</button>
+      </form>
+    </section>
+
+    <section id="panel-admin" aria-labelledby="judul-admin" hidden>
+      <div class="collection-head">
+        <h1 class="admin-title" id="judul-admin">Kelola katalog</h1>
+        <button class="button" id="keluar" type="button">Keluar</button>
+      </div>
+      <div class="dashboard-grid">
+        <section class="admin-card" aria-labelledby="judul-form">
+          <h2 class="section-title" id="judul-form">Tambah tema</h2>
+          <form class="form-stack" id="form-tema">
+            <label class="field"><span>Judul tema</span><input name="judul" maxlength="120" required></label>
+            <label class="field"><span>Versi</span><input name="versi" maxlength="80" placeholder="HGI 2.87"></label>
+            <label class="field"><span>Link tujuan</span><input name="tujuan" type="url" maxlength="2048" placeholder="https://…"></label>
+            <label class="field">
+              <span>Thumbnail</span>
+              <input name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="batas-thumbnail" required>
+              <small id="batas-thumbnail">JPG, PNG, atau WebP, maksimal 6 MB. Rasio 16:9 cocok untuk kartu katalog.</small>
+            </label>
+            <img class="thumb-preview" id="preview-thumbnail" alt="Pratinjau thumbnail" hidden>
+            <label class="check"><input name="published" type="checkbox" checked> Tampilkan di katalog</label>
+            <p class="notice" id="status-tema" role="status" hidden></p>
+            <div class="form-actions">
+              <button class="button primary" type="submit">Simpan tema</button>
+              <button class="button" id="batal-edit" type="button" hidden>Batal edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="admin-card" aria-labelledby="judul-daftar">
+          <h2 class="section-title" id="judul-daftar">Daftar tema</h2>
+          <p class="notice" id="status-daftar" role="status" hidden></p>
+          <ul class="admin-list" id="daftar-admin"></ul>
+        </section>
+      </div>
+    </section>
+    <noscript><p class="notice">Aktifkan JavaScript untuk membuka dashboard.</p></noscript>
+  </main>
+</body>
+</html>

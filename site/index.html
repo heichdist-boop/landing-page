@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a13">
+  <meta name="description" content="Katalog tema APK Kang Ocit. Lihat thumbnail tiap tema dan buka link yang tersedia.">
+  <title>Kang Ocit — Katalog APK</title>
+  <link rel="icon" href="./assets/logo-kang-ocit.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./backend.js"></script>
+  <script defer src="./katalog.js"></script>
+  <script defer src="./landing.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#koleksi">Lewati ke katalog</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo-kang-ocit.webp" width="48" height="48" alt="">
+        <span>Kang Ocit</span>
+      </a>
+      <nav aria-label="Menu utama"><a class="nav-link" href="#koleksi">Katalog</a></nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="judul-utama">
+      <img class="hero-banner" src="./assets/banner-youtube.webp" width="1600" height="900"
+        alt="Banner YouTube Kang Ocit dengan logo krom di tengah kota neon" fetchpriority="high">
+      <div class="hero-copy">
+        <h1 id="judul-utama">Katalog <span>APK</span></h1>
+        <p>Pilih tema Kang Ocit, lihat thumbnail, dan buka link yang tersedia.</p>
+        <a class="button primary" href="#koleksi">Lihat koleksi</a>
+      </div>
+    </section>
+
+    <section class="collection" id="koleksi" aria-labelledby="judul-koleksi">
+      <div class="collection-head">
+        <div>
+          <h2 id="judul-koleksi">Koleksi tema</h2>
+          <p class="count" id="jumlah-tema" role="status"></p>
+        </div>
+        <div class="catalog-controls">
+          <label class="visually-hidden" for="cari-tema">Cari nama atau versi tema</label>
+          <input id="cari-tema" type="search" placeholder="Cari tema atau versi…" autocomplete="off">
+          <label class="visually-hidden" for="urut-tema">Urutkan tema</label>
+          <select id="urut-tema">
+            <option value="recent">Terbaru</option>
+            <option value="name">Nama A–Z</option>
+          </select>
+        </div>
+      </div>
+      <p class="notice" id="status-katalog" role="status" hidden></p>
+      <div class="catalog" id="katalog"></div>
+      <noscript><p class="notice">Aktifkan JavaScript untuk melihat daftar tema.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <div class="footer-brand">
+      <button class="footer-mark" id="logo-footer" type="button" aria-label="Logo Kang Ocit">
+        <img src="./assets/logo-kang-ocit.webp" width="34" height="34" alt="">
+      </button>
+      <span>Kang Ocit</span>
+    </div>
+    <a class="nav-link" id="akses-admin" href="./admin.html" hidden>Masuk admin</a>
+  </footer>
+
+  <template id="kartu-tema">
+    <article class="theme">
+      <div class="art"><img width="1280" height="720" decoding="async" alt=""></div>
+      <div class="details">
+        <p class="version"></p>
+        <h3></h3>
+        <span class="unavailable">Link belum tersedia</span>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
