@@ -49,10 +49,10 @@ function buatKartu(item, index) {
     tautanGambar.append(...area.childNodes);
     area.replaceWith(tautanGambar);
 
-    const tombol = kartu.querySelector(".card-link");
-    tombol.href = url;
-    tombol.hidden = false;
-    tombol.setAttribute("aria-label", `Buka link ${item.judul}`);
+    const tautanUnduh = kartu.querySelector(".card-link");
+    tautanUnduh.href = url;
+    tautanUnduh.hidden = false;
+    tautanUnduh.setAttribute("aria-label", `${tautanUnduh.textContent} ${item.judul}`);
     kartu.querySelector(".unavailable").hidden = true;
   }
   return kartu;

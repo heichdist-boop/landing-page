@@ -32,4 +32,4 @@ Buka [landing page](site/index.html) untuk melihat katalog lokal. Klik logo keci
 2. Isi judul tema, versi, dan URL tujuan. Upload thumbnail JPG, PNG, atau WebP hingga 6 MB. Untuk mengganti link atau judul tema lama, pilih **Edit**. Thumbnail yang lama tetap dipakai jika lo tidak memilih gambar baru.
 3. Centang **Tampilkan di katalog** untuk menayangkan tema. Klik **Simpan tema**. Perubahan muncul saat halaman katalog dibuka ulang tanpa deploy lagi.
 
-Simpan APK di layanan unduhan pilihan lo dan masukkan URL publiknya di **Link tujuan**. Di katalog, thumbnail dan tombol **Buka link** menuju URL yang sama. Thumbnail yang diunggah ke bucket bisa diakses lewat URL publik, termasuk thumbnail entri yang disembunyikan. Gambar lama tetap tersedia di Storage setelah penggantian.
+Simpan APK di layanan unduhan pilihan lo dan masukkan URL publiknya di **Link tujuan**. Di katalog, thumbnail dan tautan **Download APK nya di sini!** menuju URL yang sama. Thumbnail yang diunggah ke bucket bisa diakses lewat URL publik, termasuk thumbnail entri yang disembunyikan. Gambar lama tetap tersedia di Storage setelah penggantian.
