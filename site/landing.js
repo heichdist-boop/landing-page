@@ -1,57 +1,85 @@
 const daftar = document.querySelector("#katalog");
 const template = document.querySelector("#kartu-tema");
+const skeleton = document.querySelector("#kartu-memuat");
 const cari = document.querySelector("#cari-tema");
+const hapusCari = document.querySelector("#hapus-cari");
 const urut = document.querySelector("#urut-tema");
 const hitung = document.querySelector("#jumlah-tema");
 const statusKatalog = document.querySelector("#status-katalog");
+const panelKosong = document.querySelector("#katalog-kosong");
+const pesanKosong = document.querySelector("#pesan-kosong");
+const pulihkan = document.querySelector("#pulihkan-katalog");
 let temaPublik = katalog;
 let layananKatalog;
+
+function tampilkanPesan(pesan, aksi = "") {
+  panelKosong.hidden = !pesan;
+  pesanKosong.textContent = pesan;
+  pulihkan.hidden = !aksi;
+  pulihkan.textContent = aksi;
+}
+
+function buatKartu(item, index) {
+  const kartu = template.content.cloneNode(true);
+  const gambar = kartu.querySelector("img");
+  const placeholder = kartu.querySelector(".art-placeholder");
+  const urlGambar = item.thumbnail && urlThumbnail(item.thumbnail, layananKatalog);
+  const sembunyikanGambar = () => {
+    gambar.hidden = true;
+    placeholder.hidden = false;
+  };
+  gambar.alt = `Thumbnail ${item.judul}`;
+  gambar.loading = index < 3 ? "eager" : "lazy";
+  gambar.addEventListener("error", sembunyikanGambar, { once: true });
+  if (urlGambar) gambar.src = urlGambar;
+  else sembunyikanGambar();
+
+  const versi = kartu.querySelector(".version");
+  versi.textContent = item.versi || "";
+  versi.hidden = !item.versi;
+  kartu.querySelector("h3").textContent = item.judul;
+
+  const url = urlTujuan(item.tujuan);
+  if (url) {
+    const area = kartu.querySelector(".art");
+    const tautanGambar = document.createElement("a");
+    tautanGambar.className = area.className;
+    tautanGambar.href = url;
+    tautanGambar.setAttribute("aria-label", `Buka link ${item.judul}`);
+    tautanGambar.append(...area.childNodes);
+    area.replaceWith(tautanGambar);
+
+    const tombol = kartu.querySelector(".card-link");
+    tombol.href = url;
+    tombol.hidden = false;
+    tombol.setAttribute("aria-label", `Buka link ${item.judul}`);
+    kartu.querySelector(".unavailable").hidden = true;
+  }
+  return kartu;
+}
 
 function tampilkanTema() {
   const kata = cari.value.trim().toLocaleLowerCase("id");
   const tampil = temaPublik.filter(item =>
     `${item.judul} ${item.versi || ""}`.toLocaleLowerCase("id").includes(kata));
   if (urut.value === "name") tampil.sort((a, b) => a.judul.localeCompare(b.judul, "id"));
-  daftar.classList.toggle("featured", temaPublik.length === 1);
-  daftar.replaceChildren();
+
+  hapusCari.hidden = !cari.value;
+  hitung.hidden = false;
   hitung.textContent = kata ? `${tampil.length} dari ${temaPublik.length} tema` : `${temaPublik.length} tema`;
+  const kartu = document.createDocumentFragment();
+  for (const [index, item] of tampil.entries()) kartu.append(buatKartu(item, index));
+  daftar.replaceChildren(kartu);
 
-  for (const [index, item] of tampil.entries()) {
-    const kartu = template.content.cloneNode(true);
-    const gambar = kartu.querySelector("img");
-    gambar.src = urlThumbnail(item.thumbnail, layananKatalog);
-    gambar.alt = `Thumbnail ${item.judul}`;
-    gambar.loading = index === 0 ? "eager" : "lazy";
-    const versi = kartu.querySelector(".version");
-    versi.textContent = item.versi;
-    versi.hidden = !item.versi;
-    kartu.querySelector("h3").textContent = item.judul;
+  if (tampil.length) tampilkanPesan("");
+  else if (kata) tampilkanPesan("Tema yang cocok belum ditemukan.", "Hapus pencarian");
+  else tampilkanPesan("Belum ada tema yang tayang.");
+}
 
-    const url = urlTujuan(item.tujuan);
-    if (url) {
-      const area = kartu.querySelector(".art");
-      const tautanGambar = document.createElement("a");
-      tautanGambar.className = "art";
-      tautanGambar.href = url;
-      area.replaceWith(tautanGambar);
-      tautanGambar.append(gambar);
-
-      const tombol = document.createElement("a");
-      tombol.className = "button primary";
-      tombol.href = url;
-      tombol.textContent = "Buka link";
-      tombol.setAttribute("aria-label", `Buka link ${item.judul}`);
-      kartu.querySelector(".unavailable").replaceWith(tombol);
-    }
-    daftar.append(kartu);
-  }
-
-  if (!tampil.length) {
-    const pesan = document.createElement("p");
-    pesan.className = "notice";
-    pesan.textContent = kata ? "Tema yang lo cari belum ditemukan." : "Belum ada tema yang tayang.";
-    daftar.append(pesan);
-  }
+function bersihkanPencarian() {
+  cari.value = "";
+  tampilkanTema();
+  cari.focus();
 }
 
 async function muatKatalog() {
@@ -60,10 +88,13 @@ async function muatKatalog() {
     return;
   }
 
-  statusKatalog.hidden = false;
+  tampilkanPesan("");
   statusKatalog.textContent = "Memuat katalog…";
+  daftar.setAttribute("aria-busy", "true");
+  hitung.hidden = true;
   cari.disabled = true;
   urut.disabled = true;
+  daftar.replaceChildren(...Array.from({ length: 3 }, () => skeleton.content.cloneNode(true)));
   try {
     layananKatalog = await bukaSupabase();
     if (!layananKatalog) throw new Error("Konfigurasi Supabase belum lengkap.");
@@ -72,14 +103,16 @@ async function muatKatalog() {
       .order("id", { ascending: false });
     if (error) throw error;
     temaPublik = data;
+    statusKatalog.textContent = "";
     tampilkanTema();
-    statusKatalog.hidden = true;
     cari.disabled = false;
     urut.disabled = false;
   } catch {
-    temaPublik = [];
-    statusKatalog.textContent = "Katalog gagal dimuat. Coba muat ulang halaman.";
-    statusKatalog.dataset.error = "true";
+    daftar.replaceChildren();
+    statusKatalog.textContent = "Katalog gagal dimuat.";
+    tampilkanPesan("Katalog gagal dimuat.", "Coba lagi");
+  } finally {
+    daftar.setAttribute("aria-busy", "false");
   }
 }
 
@@ -99,4 +132,9 @@ document.querySelector("#logo-footer").addEventListener("click", () => {
 
 cari.addEventListener("input", tampilkanTema);
 urut.addEventListener("change", tampilkanTema);
+hapusCari.addEventListener("click", bersihkanPencarian);
+pulihkan.addEventListener("click", () => {
+  if (cari.disabled) muatKatalog();
+  else bersihkanPencarian();
+});
 muatKatalog();

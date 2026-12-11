@@ -3,51 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a13">
-  <meta name="description" content="Katalog tema APK Kang Ocit. Lihat thumbnail tiap tema dan buka link yang tersedia.">
-  <title>Kang Ocit — Katalog APK</title>
+  <meta name="theme-color" content="#0c0e14">
+  <meta name="description" content="Katalog tema APK Kang Ocit. Telusuri koleksi berdasarkan nama atau versi dan buka link tiap tema.">
+  <title>Kang Ocit — Katalog Tema APK</title>
   <link rel="icon" href="./assets/logo-kang-ocit.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./config.js"></script>
   <script defer src="./backend.js"></script>
   <script defer src="./katalog.js"></script>
   <script defer src="./landing.js"></script>
 </head>
-<body>
+<body class="catalog-page">
   <a class="skip-link" href="#koleksi">Lewati ke katalog</a>
-  <header class="site-header">
+  <header class="site-header catalog-header" id="atas">
     <div class="shell header-inner">
       <a class="brand" href="./index.html">
-        <img src="./assets/logo-kang-ocit.webp" width="48" height="48" alt="">
+        <img src="./assets/logo-kang-ocit.webp" width="42" height="42" alt="">
         <span>Kang Ocit</span>
       </a>
-      <nav aria-label="Menu utama"><a class="nav-link" href="#koleksi">Katalog</a></nav>
+      <nav class="site-nav" aria-label="Menu utama">
+        <a class="nav-link nav-current" href="#koleksi">Katalog</a>
+        <a class="nav-link nav-search" href="#cari-tema"><span class="search-icon" aria-hidden="true"></span>Cari tema</a>
+      </nav>
     </div>
   </header>
 
-  <main class="shell">
-    <section class="hero" aria-labelledby="judul-utama">
-      <img class="hero-banner" src="./assets/banner-youtube.webp" width="1600" height="900"
-        alt="Banner YouTube Kang Ocit dengan logo krom di tengah kota neon" fetchpriority="high">
-      <div class="hero-copy">
-        <h1 id="judul-utama">Katalog <span>APK</span></h1>
-        <p>Pilih tema Kang Ocit, lihat thumbnail, dan buka link yang tersedia.</p>
-        <a class="button primary" href="#koleksi">Lihat koleksi</a>
-      </div>
-    </section>
+  <main>
+    <div class="hero">
+      <img class="hero-banner" src="./assets/banner-youtube.webp" width="2022" height="778"
+        srcset="./assets/banner-youtube-960.webp 960w, ./assets/banner-youtube.webp 2022w" sizes="100vw"
+        alt="Logo Kang Ocit bersama Sasuke, Zenitsu, dan Naga Silver" fetchpriority="high">
+    </div>
 
-    <section class="collection" id="koleksi" aria-labelledby="judul-koleksi">
+    <section class="shell collection" id="koleksi" aria-labelledby="judul-koleksi">
       <div class="collection-head">
-        <div>
-          <h2 id="judul-koleksi">Koleksi tema</h2>
-          <p class="count" id="jumlah-tema" role="status"></p>
+        <div class="collection-title">
+          <h1 id="judul-koleksi">Katalog tema APK</h1>
+          <p class="count" id="jumlah-tema" role="status" aria-atomic="true" hidden></p>
         </div>
         <div class="catalog-controls">
-          <label class="visually-hidden" for="cari-tema">Cari nama atau versi tema</label>
-          <input id="cari-tema" type="search" placeholder="Cari tema atau versi…" autocomplete="off">
+          <div class="search-field">
+            <label class="visually-hidden" for="cari-tema">Cari nama atau versi tema</label>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="cari-tema" type="search" placeholder="Cari tema atau versi" autocomplete="off">
+            <button class="search-clear" id="hapus-cari" type="button" aria-label="Hapus pencarian" hidden>×</button>
+          </div>
           <label class="visually-hidden" for="urut-tema">Urutkan tema</label>
           <select id="urut-tema">
             <option value="recent">Terbaru</option>
@@ -55,8 +58,13 @@
           </select>
         </div>
       </div>
-      <p class="notice" id="status-katalog" role="status" hidden></p>
-      <div class="catalog" id="katalog"></div>
+
+      <p class="visually-hidden" id="status-katalog" role="status"></p>
+      <div class="catalog" id="katalog" aria-busy="false"></div>
+      <div class="empty-state" id="katalog-kosong" hidden>
+        <p id="pesan-kosong"></p>
+        <button class="button" id="pulihkan-katalog" type="button" hidden></button>
+      </div>
       <noscript><p class="notice">Aktifkan JavaScript untuk melihat daftar tema.</p></noscript>
     </section>
   </main>
@@ -64,22 +72,37 @@
   <footer class="shell footer">
     <div class="footer-brand">
       <button class="footer-mark" id="logo-footer" type="button" aria-label="Logo Kang Ocit">
-        <img src="./assets/logo-kang-ocit.webp" width="34" height="34" alt="">
+        <img src="./assets/logo-kang-ocit.webp" width="32" height="32" alt="">
       </button>
       <span>Kang Ocit</span>
     </div>
-    <a class="nav-link" id="akses-admin" href="./admin.html" hidden>Masuk admin</a>
+    <div class="footer-links">
+      <a class="nav-link" id="akses-admin" href="./admin.html" hidden>Masuk admin</a>
+      <a class="nav-link" href="#atas">Kembali ke atas <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
 
   <template id="kartu-tema">
     <article class="theme">
-      <div class="art"><img width="1280" height="720" decoding="async" alt=""></div>
+      <div class="art">
+        <span class="art-placeholder" hidden>Thumbnail belum tersedia</span>
+        <img width="1280" height="720" decoding="async" alt="">
+      </div>
       <div class="details">
         <p class="version"></p>
         <h3></h3>
-        <span class="unavailable">Link belum tersedia</span>
+        <div class="card-action">
+          <a class="button card-link" hidden>Buka link <span aria-hidden="true">↗</span></a>
+          <span class="unavailable">Link belum tersedia</span>
+        </div>
       </div>
     </article>
+  </template>
+  <template id="kartu-memuat">
+    <div class="theme skeleton" aria-hidden="true">
+      <div class="art"></div>
+      <div class="details"><span></span><span></span></div>
+    </div>
   </template>
 </body>
 </html>

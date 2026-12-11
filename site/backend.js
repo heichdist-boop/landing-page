@@ -11,7 +11,11 @@ async function bukaSupabase({ admin = false } = {}) {
     script.integrity = "sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV";
     script.crossOrigin = "anonymous";
     script.onload = () => resolve(window.supabase);
-    script.onerror = () => reject(new Error("Gagal memuat Supabase."));
+    script.onerror = () => {
+      script.remove();
+      sdkSupabase = undefined;
+      reject(new Error("Gagal memuat Supabase."));
+    };
     document.head.append(script);
   });
   const sdk = await sdkSupabase;
